@@ -106,3 +106,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # The only required check. Skipped and cancelled jobs must also stop a merge,
+  # so each result is compared with success, not with failure.
+  quality-gate:
+    name: quality-gate
+    needs: [api-tests, ui-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check both test jobs
+        env:
+          API_RESULT: ${{ needs.api-tests.result }}
+          UI_RESULT: ${{ needs.ui-tests.result }}
+        run: |
+          echo "api-tests: $API_RESULT"
+          echo "ui-tests: $UI_RESULT"
+          if [ "$API_RESULT" != "success" ] || [ "$UI_RESULT" != "success" ]; then
+            echo "Quality gate failed: both jobs must be success."
+            exit 1
+          fi
+          echo "Quality gate passed."
