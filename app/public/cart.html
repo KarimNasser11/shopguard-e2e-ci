@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart - ShopGuard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shop.css">
+</head>
+<body data-page="cart">
+  <header>
+    <strong>ShopGuard</strong>
+    <nav aria-label="Main"><a href="/">Products</a> <a href="/cart">Cart</a></nav>
+  </header>
+  <main>
+    <h1>Your cart</h1>
+    <p id="message" role="status"></p>
+    <ul id="items" aria-label="Cart items"></ul>
+    <dl id="totals">
+      <dt>Subtotal</dt><dd data-testid="subtotal"></dd>
+      <dt>Discount</dt><dd data-testid="discount"></dd>
+      <dt>Shipping</dt><dd data-testid="shipping"></dd>
+      <dt>Total</dt><dd data-testid="total"></dd>
+    </dl>
+    <form id="coupon">
+      <label for="code">Coupon code</label>
+      <input id="code" name="code">
+      <button>Apply coupon</button>
+    </form>
+    <form id="checkout" novalidate>
+      <h2>Checkout</h2>
+      <label for="name">Full name</label>
+      <input id="name" name="name">
+      <label for="mobile">Mobile number</label>
+      <input id="mobile" name="mobile" inputmode="numeric">
+      <button>Place order</button>
+    </form>
+  </main>
+  <script src="/shop.js"></script>
+</body>
+</html>

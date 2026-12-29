@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products - ShopGuard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shop.css">
+</head>
+<body data-page="products">
+  <header>
+    <strong>ShopGuard</strong>
+    <nav aria-label="Main"><a href="/">Products</a> <a href="/cart">Cart</a></nav>
+  </header>
+  <main>
+    <h1>Products</h1>
+    <form id="search" role="search">
+      <label for="q">Search products</label>
+      <input id="q" name="q" type="search">
+      <button>Search</button>
+    </form>
+    <p id="message" role="status"></p>
+    <ul id="products" aria-label="Products"></ul>
+  </main>
+  <script src="/shop.js"></script>
+</body>
+</html>
