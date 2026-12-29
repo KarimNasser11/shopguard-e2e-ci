@@ -23,7 +23,7 @@ function checkCoupon(code, subtotal) {
 
 function shippingFor(subtotal) {
   if (subtotal === 0) return 0;
-  return subtotal > FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
+  return subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
 }
 
 function priceCart({ lines, coupon }) {
