@@ -64,5 +64,5 @@ test('REQ-ORD-01 a guest can place an order', async ({ page, productsPage, cartP
   await cartPage.placeOrder('Test Shopper', '01000000000');
   await expect(page.getByRole('heading', { name: 'Order confirmation' })).toBeVisible();
   await expect(page.getByRole('status')).toHaveText(/^Thank you\. Your order number is SG-\d+\.$/);
-  await expect(page.getByTestId('total')).toHaveText('310 EGP');
+  await expect(page.getByTestId(/total/)).toHaveText('310 EGP');
 });
